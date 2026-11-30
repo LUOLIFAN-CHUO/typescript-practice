@@ -1,5 +1,10 @@
 # 実装状況
 
+## 2026-11-30 AWS Certified Cloud Practitioner の掲載
+
+- 「資格・認定」の AWS Certified Cloud Practitioner を「取得済み」に更新し、Foundational ラベルと認定バッジを追加。
+- バッジ画像の出典は [AWS の Credly 認定ページ](https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloud-practitioner)。
+
 ## 2026-11-19: paizaランク賞の掲載
 
 - 「学歴・資格・受賞」に、2026年度 paizaランクチャレンジのランク賞カードを追加。

@@ -4,7 +4,17 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Education } from './Education';
 
-describe('Education awards', () => {
+describe('Education', () => {
+  it('lists AWS Cloud Practitioner as earned with its badge and level', () => {
+    render(<Education />);
+    const certification = screen.getByText('AWS Certified Cloud Practitioner').closest('li')!;
+    expect(within(certification).getByText('取得済み')).toBeInTheDocument();
+    expect(within(certification).getByText('Foundational')).toBeInTheDocument();
+    const badge = within(certification).getByRole('img', { name: 'AWS Certified Cloud Practitioner 認定バッジ' });
+    expect(badge).toHaveAttribute('src', '/images/aws-certified-cloud-practitioner.png');
+    expect(existsSync(resolve('public/images/aws-certified-cloud-practitioner.png'))).toBe(true);
+  });
+
   it('shows the confirmed prize with selection criteria and working evidence assets', () => {
     render(<Education />);
     const award = screen.getByRole('article', { name: 'paizaランクチャレンジ 2026' });

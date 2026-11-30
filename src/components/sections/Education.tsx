@@ -11,7 +11,7 @@ export function Education() {
 
   return (
     <section id="education" className="section-shell">
-      <SectionHeading eyebrow="Education, credentials & awards" title="学歴・資格・受賞" description="大学での専門分野、資格取得計画と、プログラミング学習の成果です。" />
+      <SectionHeading eyebrow="Education, credentials & awards" title="学歴・資格・受賞" description="大学での専門分野、取得した資格や今後の受験予定、プログラミング学習の成果です。" />
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
         {education.map((item) => (
           <article key={item.school} className="glass-card p-5 sm:p-9">
@@ -31,9 +31,17 @@ export function Education() {
           </div>
           <ul className="space-y-3">
             {certifications.map((item) => (
-              <li key={item.name} className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5 sm:flex-row sm:items-center sm:justify-between">
-                <span className="font-bold text-slate-800 dark:text-slate-100">{item.name}</span>
-                <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-300/10 dark:text-amber-200">{item.status}</span>
+              <li key={item.name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-slate-200 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5">
+                <div className="flex min-w-0 items-center gap-3">
+                  {item.badge && (
+                    <img src={assetUrl(item.badge.image)} alt={`${item.name} 認定バッジ`} width={64} height={64} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-bold text-slate-800 dark:text-slate-100">{item.name}</p>
+                    {item.badge && <span className="mt-1 inline-block rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200">{item.badge.level}</span>}
+                  </div>
+                </div>
+                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-300/10 dark:text-amber-200">{item.status}</span>
               </li>
             ))}
           </ul>

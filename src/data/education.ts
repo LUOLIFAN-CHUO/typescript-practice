@@ -8,6 +8,7 @@ export interface EducationItem {
 export interface CertificationItem {
   name: string;
   status: string;
+  badge?: { image: string; level: string };
 }
 
 export const education: EducationItem[] = [
@@ -23,7 +24,11 @@ export const education: EducationItem[] = [
 export const certifications: CertificationItem[] = [
   { name: 'TOEFL iBT', status: '101点' },
   { name: '基本情報技術者', status: '取得済み' },
-  { name: 'AWS Certified Cloud Practitioner', status: '2026年11月受験予定' },
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    status: '取得済み',
+    badge: { image: '/images/aws-certified-cloud-practitioner.png', level: 'Foundational' },
+  },
   { name: '応用情報技術者', status: '2026年11月受験予定' },
   { name: 'AWS Certified Solutions Architect – Associate', status: '2027年3月受験予定' },
 ];
