@@ -1,5 +1,18 @@
 # 実装状況
 
+## 2026-12-07: W07 デザインへの刷新
+
+- トップページを W07（モノクロ写真と精密なタイポグラフィ）のデザインに置き換え。元の HTML モックは `docs/design/mocks/w07/`。
+- 構成: ファーストビュー → AI News Daily → Resident Portal → 写真・経歴・資格と受賞 → 連絡先。
+- 利用者の判断で廃止: 自己 PR・実務経験・スキル・大学カード・詳細リンク付きタイムラインの各セクション、プロジェクト一覧・詳細、経歴詳細、IT Trends、RAG チャット、ダークモード。
+- Tailwind CSS と lucide-react を削除し、変数を使った素の CSS に変更。動きは依存を追加せず、小さなフックと関数で実装。
+- 内容の変更: 経歴に「東京大学 松尾・岩澤研究室 講座（受講中）」を追加。AWS Certified Solutions Architect – Associate を 2027.06 予定に変更。応用情報技術者は結果未確認のため資格一覧から外した。Cloud Resume Challenge はトップから外した。
+- ファーストビューの海の写真（`public/images/hero-plate.webp`）は生成素材。
+- 検証: ESLint、TypeScript、Vitest 9 件、production build 成功。
+- ブラウザー確認: ビルド結果をモックと同じ表示幅（1440px・390px）で区画ごとに重ねて比較し、差分は各区画 0.5% 以下（初回表示の導入が再生中の見出しのみ）。
+- 未対応: README は旧構成の説明のまま（別途更新）。`docs/it-trends-product-design.md` は廃止した機能の設計記録として残している。
+- デプロイ: 未実施。
+
 ## 2026-11-30 AWS Certified Cloud Practitioner の掲載
 
 - 「資格・認定」の AWS Certified Cloud Practitioner を「取得済み」に更新し、Foundational ラベルと認定バッジを追加。
