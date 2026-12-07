@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Lifan Luo. — Cloud Portfolio</title>
+  <desc id="desc">Lifan Luo のポートフォリオ。Web・クラウド・AI の仕事を、React と TypeScript で作った 1 ページで紹介し、GitHub Pages で公開している。背景は灰色の空と暗い海、水平線から立つ赤い光。</desc>
+  <!-- Layout source. The README uses the rendered hero.ja.webp; this file links the site's own plate. -->
+  <defs><clipPath id="frame"><rect width="1200" height="440" rx="6"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <image href="../../../public/images/hero-plate.webp" x="0" y="-160" width="1200" height="800" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+
+  <g id="title-block" transform="translate(64 0)">
+    <text x="0" y="70" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,'Segoe UI',sans-serif" font-size="17" fill="#161616" fill-opacity="0.72" xml:space="preserve">Cloud Portfolio  /  Frontend</text>
+    <text x="-3" y="152" font-family="'Noto Serif CJK JP','Yu Mincho','Hiragino Mincho ProN',Georgia,serif" font-size="66" font-weight="600" letter-spacing="-1.5" fill="#161616">Lifan Luo<tspan fill="#c72c19">.</tspan></text>
+    <text x="0" y="210" font-family="'Noto Serif CJK JP','Yu Mincho','Hiragino Mincho ProN',Georgia,serif" font-size="34" fill="#161616">Web・クラウド・AI のポートフォリオ。</text>
+    <text x="0" y="252" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,'Segoe UI',sans-serif" font-size="20" fill="#161616" fill-opacity="0.78">React と TypeScript で作り、GitHub Pages で公開しています。</text>
+  </g>
+
+  <text x="64" y="400" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,'Segoe UI',sans-serif" font-size="17" fill="#f5f5f2" fill-opacity="0.9" xml:space="preserve">Selected work  /  AI News Daily · Resident Portal</text>
+</svg>

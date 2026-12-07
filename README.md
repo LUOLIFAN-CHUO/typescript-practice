@@ -1,98 +1,97 @@
-# AI-Powered Cloud Portfolio — Frontend
+<p align="center">
+  <img src="./assets/readme/hero.ja.webp" width="100%" alt="Lifan Luo. Web・クラウド・AI のポートフォリオ。React と TypeScript で作り、GitHub Pages で公開しています。">
+</p>
 
-日本語 | [English](./README.en.md)
+<p align="center">
+  <a href="https://luolifan-chuo.github.io/typescript-practice/"><b>公開サイトを見る</b></a>
+  &nbsp;·&nbsp;
+  <a href="#しくみ">しくみ</a>
+  &nbsp;·&nbsp;
+  <a href="#ローカルで動かす">ローカルで動かす</a>
+  &nbsp;·&nbsp;
+  <a href="./README.en.md">English</a>
+</p>
 
-React、TypeScript、Tailwind CSS、Vite で構築した日本語のクラウド履歴書です。GitHub Pages で静的に公開し、AWS で構築したアーキテクチャをプロジェクトとして紹介しています。
+<p align="center">
+  <a href="https://luolifan-chuo.github.io/typescript-practice/"><img src="./assets/readme/showcase.ja.webp" width="100%" alt="ポートフォリオの実際の画面。AI News Daily と Resident Portal の 2 つのプロジェクト事例。"></a>
+</p>
 
-[公開サイト](https://luolifan-chuo.github.io/typescript-practice/)
+## このリポジトリについて
 
-## プロジェクトのリポジトリ
+React・TypeScript・Vite で構築した日本語のポートフォリオです。GitHub Pages で静的に公開し、実務と個人開発のプロジェクトを 1 ページで紹介しています。
 
-このリポジトリは Cloud Portfolio のメイン入口です。AWS 上の HTML 履歴書から、GitHub Pages で公開する React 履歴書へ移行しました。
+Cloud Portfolio のメイン入口で、AWS 上の HTML 履歴書からこの React 版へ移行しました。
 
 | Repository | Role / status |
 | --- | --- |
-| [typescript-practice](https://github.com/LUOLIFAN-CHUO/typescript-practice) | 現在の React 履歴書と GitHub Pages 公開 |
+| [typescript-practice](https://github.com/LUOLIFAN-CHUO/typescript-practice) | 現在の React ポートフォリオと GitHub Pages 公開 |
 | [cloud-resume-frontend](https://github.com/LUOLIFAN-CHUO/cloud-resume-frontend) | 旧 HTML フロントエンド・アーカイブ |
-| [cloud-resume-backend](https://github.com/LUOLIFAN-CHUO/cloud-resume-backend) | 旧訪問者カウンター・アーカイブ |
-| [rag-practice](https://github.com/LUOLIFAN-CHUO/rag-practice) | 独立した Bedrock RAG コンポーネント・デモ休止中 |
+| [cloud-resume-backend](https://github.com/LUOLIFAN-CHUO/cloud-resume-backend) | 旧訪問者カウンター API・アーカイブ |
+| [rag-practice](https://github.com/LUOLIFAN-CHUO/rag-practice) | RAG API・ナレッジ・Bedrock インフラ・デモ休止中 |
 
-## システム全体像
+## できること
 
-[![AI-Powered Cloud Portfolio アーキテクチャ](docs/architecture/AI-Powered-Cloud-Portfolio.png)](docs/architecture/AI-Powered-Cloud-Portfolio.html)
+- **1 ページのポートフォリオ**：ファーストビュー、プロジェクト事例（AI News Daily・Resident Portal）、経歴、資格・受賞、連絡先
+- **実画面で見せる事例**：プロジェクトの実画面を拡大表示でき、担当範囲と設計の工夫をその場で展開
+- **スマホ対応**：幅 390px から読めるレイアウト
+- **控えめな動き**：初回表示の導入、押下の反応、スクロールで一度だけ再生する演出。「視差効果を減らす」設定では移動と拡大を止めます
 
-図は AWS 運用時の構成を示しています。このリポジトリは図の `Portfolio UI` を担当します。
+プロジェクト一覧・詳細、経歴詳細、IT Trends、RAG チャット、ダークモードは 2026 年 12 月のデザイン刷新で廃止しました。
 
-## フロントエンドの役割
+## しくみ
 
-- React 18 と TypeScript によるコンポーネントベースの履歴書 UI
-- Vite による開発サーバーと production build
-- Tailwind CSS によるレスポンシブな画面設計
-- 接続先を設定したときに利用できる日本語 RAG チャットと IT Trends フィード
-- 回答、出典、読み込み、タイムアウト、API エラーの表示
-- Hacker News・Zenn・Qiita の記事を Gemini で日中英に要約する IT Trends ページ
-- ESLint、TypeScript、Vitest による自動検証
-- GitHub Actions で検証し、GitHub Pages に公開
+<p align="center">
+  <img src="./assets/readme/architecture.ja.svg" width="100%" alt="上段：main への push を GitHub Actions が検証・ビルドし、GitHub Pages に公開する現在の流れ。下段：AWS 運用時の構成。S3 + CloudFront から Portfolio UI を配信し、GET /count で Visitor API と DynamoDB、POST /ask で RAG API と Bedrock Knowledge Base を呼ぶ。">
+</p>
 
-## 主な構成
+`main` への push で GitHub Actions が lint・型チェック・テスト・ビルドを順に実行し、`dist` を GitHub Pages に公開します。
 
-```text
-src/App.tsx                     ページ全体の構成
-src/components/RagChatbot.tsx  履歴書 RAG チャット UI
-src/services/ragApi.ts          POST /ask の型安全な API クライアント
-src/components/sections/        Profile、Skills、Projects などの各セクション
-src/data/                       表示コンテンツ
-```
+下段は AWS 運用時（ap-northeast-1）の構成です。このリポジトリは図の `Portfolio UI` を担当します。詳しい構成は [インタラクティブ図](docs/architecture/AI-Powered-Cloud-Portfolio.html) と [Archify ソース仕様](docs/architecture/AI-Powered-Cloud-Portfolio.architecture.json) を参照してください。
 
-## ローカル開発
+## ローカルで動かす
 
-```powershell
+```bash
 npm install
 npm run dev
 ```
 
-RAG API の URL は `VITE_RAG_API_URL`、トレンドデータの URL は `VITE_TRENDS_DATA_URL` で設定できます。ローカルでは `.env.local`、公開ビルドでは GitHub Actions のリポジトリ変数を使用します。未設定時は AI チャットを非表示にし、IT Trends はプロジェクト紹介へ案内します。
-
-## GitHub Pages への公開
-
-リポジトリの **Settings → Pages** で **GitHub Actions** を選択します。`main` への push または Actions タブからの手動実行で、テストとビルドを経て `dist` を公開します。
-
-## IT Trends
-
-フィードを設定すると、履歴書の「ITトレンド」から記事を表示できます。記事は情報源・カテゴリーで絞り込みでき、要約表示を日本語・中国語・英語に切り替えられます。
+環境変数の設定は不要です。
 
 ## 品質チェック
 
-```powershell
+```bash
 npm run typecheck
 npm run lint
 npm test
 npm run build
 ```
 
-## 技術スタック
+## GitHub Pages への公開
 
-- React 18
-- TypeScript 5
-- Vite 5
-- Tailwind CSS
-- Vitest / Testing Library
-- GitHub Pages / GitHub Actions
+リポジトリの **Settings → Pages** で **GitHub Actions** を選択します。`main` への push または Actions タブからの手動実行で、テストとビルドを経て `dist` を公開します。
+
+<details>
+<summary><b>ディレクトリ構成</b></summary>
+
+```text
+src/App.tsx                     ページ全体の構成
+src/components/home/            Hero、事例、経歴、資格・受賞、連絡先の各セクション
+src/hooks/                      一度だけの出現演出、ファーストビューの視差
+src/lib/motion.ts               押下の反応
+src/data/                       表示コンテンツ
+src/index.css                   デザイン変数とスタイル
+src/styles/motion-tokens.css    動きの変数
+docs/design/mocks/w07/          デザインの元になった HTML モック
+```
+
+</details>
 
 ## セキュリティ方針
 
-- AWS 認証情報、Knowledge Base ID、モデル ARN、システムプロンプトをブラウザへ配置しない
-- API レスポンスを実行時に検証し、不正なレスポンスを UI に展開しない
-- RAG は単一ターンで、質問や回答をフロントエンドに永続化しない
-- 公開用のタイトルとセクションだけを出典として表示する
+- 認証情報や API キーをブラウザへ配置しない（外部 API の呼び出しはありません）
+- 公開する画面写真は、物件名・社名・連絡先・問い合わせ本文をマスクしたものだけを使う
+- 非公開のアプリやソースコードへのリンクを掲載しない
 
-## 関連リポジトリ
+## 技術スタック
 
-- [rag-practice](https://github.com/LUOLIFAN-CHUO/rag-practice) — RAG API、ナレッジ、Amazon Bedrock インフラ
-- [cloud-resume-backend](https://github.com/LUOLIFAN-CHUO/cloud-resume-backend) — AWS 運用時の訪問者カウンター API
-
-## アーキテクチャ成果物
-
-- [インタラクティブ HTML](docs/architecture/AI-Powered-Cloud-Portfolio.html)
-- [Archify ソース仕様](docs/architecture/AI-Powered-Cloud-Portfolio.architecture.json)
-- [PNG プレビュー](docs/architecture/AI-Powered-Cloud-Portfolio.png)
+React 18 · TypeScript 5 · Vite 5 · CSS · Vitest / Testing Library · GitHub Actions / GitHub Pages

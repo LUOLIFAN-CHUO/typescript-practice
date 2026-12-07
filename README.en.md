@@ -1,92 +1,97 @@
-# AI-Powered Cloud Portfolio — Frontend
+<p align="center">
+  <img src="./assets/readme/hero.en.webp" width="100%" alt="Lifan Luo. A portfolio of web, cloud, and AI work, built with React and TypeScript and published on GitHub Pages.">
+</p>
 
-[日本語](./README.md) | English
+<p align="center">
+  <a href="https://luolifan-chuo.github.io/typescript-practice/"><b>Open the live resume</b></a>
+  &nbsp;·&nbsp;
+  <a href="#how-it-works">How it works</a>
+  &nbsp;·&nbsp;
+  <a href="#run-it-locally">Run it locally</a>
+  &nbsp;·&nbsp;
+  <a href="./README.md">日本語</a>
+</p>
 
-A Japanese cloud resume built with React, TypeScript, Tailwind CSS, and Vite and hosted on GitHub Pages. Its Cloud Resume Challenge case study documents the earlier AWS deployment.
+<p align="center">
+  <a href="https://luolifan-chuo.github.io/typescript-practice/"><img src="./assets/readme/showcase.en.webp" width="100%" alt="Real screens of the portfolio: the AI News Daily and Resident Portal case studies."></a>
+</p>
 
-[Live resume](https://luolifan-chuo.github.io/typescript-practice/)
+## About this repository
 
-## Project repositories
+A Japanese portfolio built with React, TypeScript, and Vite and hosted on GitHub Pages. It presents work and personal projects on a single page.
 
-This repository is the main entry point for Cloud Portfolio. The project evolved from an AWS-hosted HTML resume to a React resume on GitHub Pages.
+This is the main entry point for Cloud Portfolio. The project moved from an AWS-hosted HTML resume to this React version.
 
 | Repository | Role / status |
 | --- | --- |
-| [typescript-practice](https://github.com/LUOLIFAN-CHUO/typescript-practice) | Current React resume and GitHub Pages deployment |
+| [typescript-practice](https://github.com/LUOLIFAN-CHUO/typescript-practice) | Current React portfolio and GitHub Pages deployment |
 | [cloud-resume-frontend](https://github.com/LUOLIFAN-CHUO/cloud-resume-frontend) | Archived legacy HTML frontend |
-| [cloud-resume-backend](https://github.com/LUOLIFAN-CHUO/cloud-resume-backend) | Archived visitor-counter backend |
-| [rag-practice](https://github.com/LUOLIFAN-CHUO/rag-practice) | Standalone Bedrock RAG component; live demo paused |
+| [cloud-resume-backend](https://github.com/LUOLIFAN-CHUO/cloud-resume-backend) | Archived visitor-counter API |
+| [rag-practice](https://github.com/LUOLIFAN-CHUO/rag-practice) | RAG API, knowledge content, and Bedrock infrastructure; live demo paused |
 
-## System architecture
+## What it does
 
-[![AI-Powered Cloud Portfolio architecture](docs/architecture/AI-Powered-Cloud-Portfolio.png)](docs/architecture/AI-Powered-Cloud-Portfolio.html)
+- **Single-page portfolio**: first view, project case studies (AI News Daily, Resident Portal), career, credentials and awards, contact
+- **Case studies with real screens**: project screenshots open at full size, and the role and design decisions expand in place
+- **Mobile**: readable from a 390px viewport
+- **Restrained motion**: a first-visit entrance, press feedback, and reveals that play once on scroll; movement and scaling stop under "reduce motion"
 
-The interactive diagram shows the original AWS deployment. This repository contains the `Portfolio UI` shown in the diagram.
+The project list and detail pages, journey details, IT Trends, the RAG chat, and dark mode were retired in the December 2026 redesign.
 
-## Frontend responsibilities
+## How it works
 
-- Component-based resume UI built with React 18 and TypeScript
-- Vite development server and production build
-- Responsive layouts with Tailwind CSS
-- Optional Japanese RAG chat UI and IT Trends feed
-- Answer, citation, loading, timeout, and API error states
-- Automated checks with ESLint, TypeScript, and Vitest
+<p align="center">
+  <img src="./assets/readme/architecture.en.svg" width="100%" alt="Top: the current flow, where GitHub Actions checks and builds each push to main and publishes it to GitHub Pages. Bottom: the archived AWS deployment, where S3 and CloudFront serve the Portfolio UI, which calls a Visitor API backed by DynamoDB with GET /count and a RAG API backed by a Bedrock Knowledge Base with POST /ask.">
+</p>
 
-## Project structure
+Each push to `main` runs lint, type checking, tests, and the build in GitHub Actions, then publishes `dist` to GitHub Pages.
 
-```text
-src/App.tsx                     Overall page composition
-src/components/RagChatbot.tsx  Resume RAG chat UI
-src/services/ragApi.ts          Type-safe POST /ask client
-src/components/sections/        Profile, Skills, Projects, and other sections
-src/data/                       Portfolio content
-```
+The lower half shows the original AWS deployment in ap-northeast-1. This repository contains the `Portfolio UI`. For full detail, see the [interactive diagram](docs/architecture/AI-Powered-Cloud-Portfolio.html) and its [Archify source specification](docs/architecture/AI-Powered-Cloud-Portfolio.architecture.json).
 
-## Local development
+## Run it locally
 
-```powershell
+```bash
 npm install
 npm run dev
 ```
 
-Set `VITE_RAG_API_URL` or `VITE_TRENDS_DATA_URL` in `.env.local` to connect the corresponding feature. For deployed builds, set the GitHub Actions repository variables with the same names. The default build hides the chat and links from IT Trends to its case study.
-
-## Deploy to GitHub Pages
-
-Choose **GitHub Actions** in the repository's **Settings → Pages**. A push to `main` or a manual workflow run tests the app, builds it, and publishes `dist`.
+No environment variables are needed.
 
 ## Quality checks
 
-```powershell
+```bash
 npm run typecheck
 npm run lint
 npm test
 npm run build
 ```
 
-## Technology
+## Deploy to GitHub Pages
 
-- React 18
-- TypeScript 5
-- Vite 5
-- Tailwind CSS
-- Vitest / Testing Library
-- GitHub Pages / GitHub Actions
+Choose **GitHub Actions** in the repository's **Settings → Pages**. A push to `main` or a manual workflow run tests the app, builds it, and publishes `dist`.
+
+<details>
+<summary><b>Project structure</b></summary>
+
+```text
+src/App.tsx                     Overall page composition
+src/components/home/            Hero, case studies, career, credentials, and contact sections
+src/hooks/                      One-shot reveals and the first-view parallax
+src/lib/motion.ts               Press feedback
+src/data/                       Portfolio content
+src/index.css                   Design tokens and styles
+src/styles/motion-tokens.css    Motion tokens
+docs/design/mocks/w07/          The HTML mock the design was built from
+```
+
+</details>
 
 ## Security principles
 
-- Do not place AWS credentials, Knowledge Base IDs, model ARNs, or system prompts in browser code
-- Validate API responses at runtime before rendering them
-- Keep the RAG interaction single-turn and do not persist questions or answers in the frontend
-- Display only public source titles and sections
+- Do not place credentials or API keys in browser code (the site calls no external API)
+- Publish only screenshots with property names, company names, contact details, and inquiry text masked
+- Do not link to private applications or source code
 
-## Related repositories
+## Technology
 
-- [rag-practice](https://github.com/LUOLIFAN-CHUO/rag-practice) — RAG API, knowledge content, and Amazon Bedrock infrastructure
-- [cloud-resume-backend](https://github.com/LUOLIFAN-CHUO/cloud-resume-backend) — visitor-counter API from the original AWS deployment
-
-## Architecture artifacts
-
-- [Interactive HTML](docs/architecture/AI-Powered-Cloud-Portfolio.html)
-- [Archify source specification](docs/architecture/AI-Powered-Cloud-Portfolio.architecture.json)
-- [PNG preview](docs/architecture/AI-Powered-Cloud-Portfolio.png)
+React 18 · TypeScript 5 · Vite 5 · CSS · Vitest / Testing Library · GitHub Actions / GitHub Pages
