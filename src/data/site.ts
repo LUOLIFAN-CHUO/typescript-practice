@@ -1,5 +1,7 @@
 export const site = {
   name: 'ラ・リキハン',
+  brand: 'Lifan Luo',
+  location: 'Tokyo, Japan',
   email: 'a72228937@gmail.com',
   github: 'https://github.com/LUOLIFAN-CHUO',
   qiita: 'https://qiita.com/Rikihann',
@@ -7,11 +9,13 @@ export const site = {
 };
 
 export const navigation = [
-  { label: 'ホーム', href: '#about' },
-  { label: 'プロジェクト', href: '#/projects' },
-  { label: '経歴', href: '#journey' },
-  { label: '自己PR', href: '#profile' },
-  { label: '学歴・資格・受賞', href: '#education' },
-  { label: 'スキル', href: '#skills' },
-  { label: '連絡先', href: '#contact' },
+  { label: 'Projects', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const socialLinks = [
+  { label: 'GitHub', href: site.github },
+  { label: 'Qiita', href: site.qiita },
+  { label: 'LinkedIn', href: site.linkedin },
 ];

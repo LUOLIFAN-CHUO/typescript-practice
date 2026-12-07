@@ -7,8 +7,14 @@ export interface EducationItem {
 
 export interface CertificationItem {
   name: string;
+  /** Label shown on the credential card; falls back to `name`. */
+  shortName?: string;
   status: string;
+  /** Official badge image, or a short typographic mark when there is none. */
   badge?: { image: string; level: string };
+  mark?: string;
+  /** Not earned yet: drawn as an outlined card. */
+  planned?: boolean;
 }
 
 export const education: EducationItem[] = [
@@ -22,13 +28,19 @@ export const education: EducationItem[] = [
 ];
 
 export const certifications: CertificationItem[] = [
-  { name: 'TOEFL iBT', status: '101点' },
-  { name: '基本情報技術者', status: '取得済み' },
   {
     name: 'AWS Certified Cloud Practitioner',
+    shortName: 'AWS Cloud Practitioner',
     status: '取得済み',
     badge: { image: '/images/aws-certified-cloud-practitioner.png', level: 'Foundational' },
   },
-  { name: '応用情報技術者', status: '2026年11月受験予定' },
-  { name: 'AWS Certified Solutions Architect – Associate', status: '2027年3月受験予定' },
+  { name: '基本情報技術者', status: '取得済み', mark: 'FE' },
+  { name: 'TOEFL iBT', status: 'スコア', mark: '101' },
+  {
+    name: 'AWS Certified Solutions Architect – Associate',
+    shortName: 'AWS Solutions Architect',
+    status: '2027.06 予定',
+    mark: 'SAA',
+    planned: true,
+  },
 ];
