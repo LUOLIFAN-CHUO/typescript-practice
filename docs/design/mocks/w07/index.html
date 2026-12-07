@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Lifan Luo — 考え、つくり、届ける。</title>
+    <script>
+      if ("IntersectionObserver" in window)
+        document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="motion-tokens.css?v=18" />
+    <link rel="stylesheet" href="style.css?v=18" />
+  </head>
+  <body>
+    <a class="skip" href="#work">プロジェクトへ移動</a>
+    <section class="hero" aria-labelledby="hero-title" id="home">
+      <img
+        class="hero-art"
+        src="../../../../public/images/hero-plate.webp"
+        alt=""
+        width="2304"
+        height="1536"
+        fetchpriority="high"
+      />
+      <header class="nav shell">
+        <a class="brand" href="#home">Lifan Luo<span>.</span></a>
+        <nav aria-label="メインナビゲーション">
+          <a href="#work">Projects</a><a href="#about">About</a
+          ><a href="#contact">Contact <span class="arrow ne" aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+      <div class="hero-copy shell">
+        <p class="identity">
+          ラ・リキハン <span>/</span> 中央大学 <span>/</span> 東京
+        </p>
+        <h1 id="hero-title" class="hero-step">考え、つくり、<br />届ける。</h1>
+        <p class="hero-step hero-description">
+          Web・クラウド・AIを、動くサービスに。
+        </p>
+        <div class="hero-step">
+          <a class="pill" href="#work"
+            >プロジェクトを見る <span class="arrow se" aria-hidden="true">↘</span></a
+          >
+        </div>
+      </div>
+      <div class="hero-bottom shell">
+        <p class="edition">Selected work <span>/</span> 2026</p>
+        <a class="hero-project" href="#news"
+          ><span class="micro">Featured project</span
+          ><strong>AI News Daily</strong
+          ><span class="hero-role">Web版の要件定義から本番反映まで担当。</span
+          ><span class="hero-card-bottom"
+            >Design <i>→</i> Build <i>→</i> Deliver
+            <b class="arrow ne" aria-hidden="true">↗</b></span
+          ></a
+        >
+      </div>
+    </section>
+    <main>
+      <section id="work" class="work shell">
+        <div class="section-top">
+          <p class="serif-label">Selected work</p>
+          <p class="small">つくったものと、設計の背景。</p>
+        </div>
+        <article id="news" class="news-case">
+          <div class="case-head">
+            <div>
+              <p class="micro">ミッケ株式会社 · エンジニアインターン</p>
+              <h2>AI News Daily<span class="red">.</span></h2>
+              <p class="case-lead">
+                社内ニュースBotのWeb版を、<br
+                  class="mobile-break"
+                />要件定義から本番反映まで。
+              </p>
+            </div>
+            <div class="contribution">
+              <p>私が担当したこと</p>
+              <ul>
+                <li>要件定義</li>
+                <li>設計・実装</li>
+                <li>テスト・本番反映</li>
+              </ul>
+            </div>
+          </div>
+          <div class="news-visuals">
+            <a
+              class="web-shot image-link"
+              href="../../../../public/images/ai-news-daily-web-2026-11-08.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="AI News DailyのWeb版実画面を別タブで拡大"
+              ><img
+                src="../../../../public/images/ai-news-daily-web-2026-11-08.png"
+                alt="AI News DailyのWeb版。出典付きニュース要約と図解を表示。"
+                width="1416"
+                height="759"
+                loading="eager"
+              /><span>Web版の実画面 <b class="arrow ne" aria-hidden="true">↗</b></span></a
+            >
+            <div class="news-side">
+              <p>Slackから、<br />Webへ。</p>
+              <a
+                class="slack-shot image-link"
+                href="../../../../public/images/ai-news-daily-slack.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="Slack配信の実画面を別タブで拡大"
+                ><img
+                  src="../../../../public/images/ai-news-daily-slack.png"
+                  alt="Slackに配信されたAI News Daily。Web版と出典へのリンクを掲載。"
+                  loading="eager"
+                /><span>Slackへの配信 <b class="arrow ne" aria-hidden="true">↗</b></span></a
+              >
+            </div>
+          </div>
+          <div class="case-meta">
+            <span>Claude / Google Cloud / Cloud Storage / Slack</span
+            ><span>社内利用 · アプリ・ソースコード非公開</span>
+          </div>
+          <div class="disclosure">
+            <button
+              class="detail-toggle"
+              id="news-toggle"
+              aria-expanded="false"
+              aria-controls="news-panel"
+            >
+              担当したことを詳しく見る
+              <span class="toggle-mark" aria-hidden="true">＋</span>
+            </button>
+            <div
+              class="detail-panel"
+              id="news-panel"
+              role="region"
+              aria-labelledby="news-toggle"
+              inert
+            >
+              <div class="detail-inner">
+                <div class="detail-content">
+                  <div>
+                    <h3>既存の仕組みに、Web版を加える。</h3>
+                    <p>
+                      既存の社内ニュースBotに、Slack投稿から生成AIでWeb版を作成し、自動で検証・公開する機能を追加しました。Web版の要件定義・設計・実装・テスト・本番反映を一貫して担当しました。
+                    </p>
+                  </div>
+                  <div>
+                    <h3>生成・検証・公開をつなぐ。</h3>
+                    <p>
+                      ClaudeでHTMLを生成・検証し、Cloud
+                      Storageに保存。日付別のWeb版として配信し、Slackの投稿から本文と出典をたどれるようにしました。
+                    </p>
+                    <a
+                      class="under-link"
+                      href="../../../../public/architecture/ai-news-daily.html"
+                      target="_blank"
+                      rel="noopener"
+                      >システム構成図を開く ↗</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="resident-band" id="resident">
+        <article class="resident shell">
+          <div class="resident-picture">
+            <a
+              href="../../../../public/images/resident-portal-emergency.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="緊急判断の実画面を別タブで拡大"
+              ><img
+                src="../../../../public/images/resident-portal-emergency.png"
+                alt="エレベーターの閉じ込めを緊急と判定し、連絡先を案内するResident Portalの実画面。"
+                width="567"
+                height="753"
+                loading="eager"
+            /></a>
+            <p class="small">AIチャットの緊急判断 · 実画面</p>
+          </div>
+          <div class="resident-copy">
+            <p class="micro">個人開発 · SALT2 Bootcamp</p>
+            <h2>
+              質問に答える。<br />緊急時は、<br /><span>人につなぐ。</span>
+            </h2>
+            <h3>Resident Portal</h3>
+            <p class="body-copy">
+              入居者が自然な言葉で相談できるAIチャット。<br />質問の緊急度を先に判定し、回答するか、<br />連絡先へ案内するかを切り替えます。
+            </p>
+            <div class="decision">
+              <p>
+                <span>通常の質問</span><span aria-hidden="true">→</span
+                ><strong>根拠付きの回答</strong>
+              </p>
+              <p>
+                <span>緊急の相談</span><span aria-hidden="true">→</span
+                ><strong>連絡先の案内</strong>
+              </p>
+            </div>
+            <p class="small">Next.js / TypeScript / PostgreSQL / Claude</p>
+            <a class="under-link" href="#resident-more">設計の工夫を読む ↓</a>
+          </div>
+        </article>
+        <div class="shell resident-details" id="resident-more">
+          <div>
+            <h3>判定と回答を分ける。</h3>
+            <p>
+              緊急度の判定と回答生成を別の処理に分け、通常の質問のみを回答フローに進めます。モデルの構造化出力はZodで検証します。
+            </p>
+          </div>
+          <div>
+            <h3>根拠まで、たどれるように。</h3>
+            <p>
+              回答に資料名・ページ番号・引用を添え、根拠ページの画像も確認できます。Bootcampでの開発作品のため、アプリ・ソースコードは非公開です。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="about shell" id="about">
+        <div class="portrait">
+          <div class="portrait-frame">
+            <img
+              src="../../../../public/images/tokyo-night.jpg"
+              alt="ラ・リキハン"
+              width="1045"
+              height="1567"
+              loading="eager"
+            />
+          </div>
+          <p>Lifan Luo <span>Tokyo, Japan</span></p>
+        </div>
+        <div class="about-copy">
+          <p class="serif-label">Behind the work</p>
+          <h2>学びを、実践へ。</h2>
+          <p class="body-copy">
+            ラ・リキハン / 中央大学<br />Webとクラウドを軸に、AIを使ったサービス開発に取り組んでいます。自分で調べ、試しながら、仕組みを理解することを大切にしています。
+          </p>
+          <ol class="timeline">
+            <li>
+              <time>2026.10–</time>
+              <div>
+                <h3>ミッケ株式会社</h3>
+                <p>広告データ基盤の整備と、社内ニュースBotのWeb版開発。</p>
+              </div>
+            </li>
+            <li>
+              <time>2026.10–</time>
+              <div>
+                <h3>東京大学 松尾・岩澤研究室 講座 <span class="live">受講中</span></h3>
+                <p>GCI 2026 Winter と AI Engineering 講座で、データ分析と機械学習を学習。</p>
+              </div>
+            </li>
+            <li>
+              <time>2026.10</time>
+              <div>
+                <h3>SALT2 Bootcamp</h3>
+                <p>Resident Portalの設計・開発。</p>
+              </div>
+            </li>
+            <li>
+              <time>2026.08</time>
+              <div>
+                <h3>AWS Japanでのインターンシップ</h3>
+                <p>
+                  トランスコスモスの研修プログラムを通じ、AWS環境の構築を実習。
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>2026.04–</time>
+              <div>
+                <h3>中央大学</h3>
+                <p>先進理工学部 電気電子情報通信工学科。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <section class="certs" aria-labelledby="certs-title">
+          <p class="certs-en">Credentials</p>
+          <h3 id="certs-title">資格・受賞</h3>
+          <ul>
+            <li>
+              <img
+                class="cert-mark"
+                src="../../../../public/images/aws-certified-cloud-practitioner.png"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <span class="cert-status">取得済み</span>
+              <h4>AWS Cloud Practitioner</h4>
+            </li>
+            <li>
+              <span class="cert-mark" aria-hidden="true">FE</span>
+              <span class="cert-status">取得済み</span>
+              <h4>基本情報技術者</h4>
+            </li>
+            <li>
+              <span class="cert-mark" aria-hidden="true">101</span>
+              <span class="cert-status">スコア</span>
+              <h4>TOEFL iBT</h4>
+            </li>
+            <li class="cert-next">
+              <span class="cert-mark" aria-hidden="true">SAA</span>
+              <span class="cert-status">2027.06 予定</span>
+              <h4>AWS Solutions Architect</h4>
+            </li>
+            <li class="cert-award">
+              <a
+                href="../../../../public/images/paiza-rank-award-2026.webp"
+                target="_blank"
+                rel="noopener"
+                aria-label="paizaランク賞 2026 の表彰状を見る"
+              >
+                <img
+                  src="../../../../public/images/paiza-rank-award-2026.webp"
+                  alt=""
+                  width="1061"
+                  height="1500"
+                  loading="lazy"
+                />
+                <h4>paizaランク賞 2026</h4>
+                <span class="cert-status">受賞</span>
+                <span class="cert-open" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </section>
+      <section class="contact shell" id="contact">
+        <p class="serif-label">Let's build something.</p>
+        <div>
+          <h2>次は、何をつくろう。</h2>
+          <a class="pill" href="mailto:a72228937@gmail.com"
+            >メールで連絡する <span class="arrow ne" aria-hidden="true">↗</span></a
+          >
+        </div>
+        <p class="small">
+          プロジェクトやインターンシップについて、お気軽にご連絡ください。
+        </p>
+      </section>
+    </main>
+    <footer class="shell">
+      <a class="brand" href="#home">Lifan Luo<span>.</span></a>
+      <p>© 2026 Lifan Luo</p>
+      <div>
+        <a
+          href="https://github.com/LUOLIFAN-CHUO"
+          target="_blank"
+          rel="noopener"
+          >GitHub <span class="arrow ne" aria-hidden="true">↗</span></a
+        ><a href="https://qiita.com/Rikihann" target="_blank" rel="noopener"
+          >Qiita <span class="arrow ne" aria-hidden="true">↗</span></a
+        ><a
+          href="https://www.linkedin.com/in/lifan-luo-1b3637411/"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn <span class="arrow ne" aria-hidden="true">↗</span></a
+        >
+      </div>
+    </footer>
+    <script type="module" src="page.js?v=18"></script>
+  </body>
+</html>
